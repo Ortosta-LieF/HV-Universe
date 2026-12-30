@@ -492,39 +492,6 @@
     margin: 0;
   }
 
-  .gh-link
-  {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 14px;
-    min-height: 38px;
-    padding: 8px 18px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--text-main);
-    text-decoration: none;
-    background: rgba(11, 23, 54, 0.6);
-    border: 1px solid rgba(95, 200, 255, 0.3);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-  }
-
-  .gh-link:hover,
-  .gh-link:focus-visible
-  {
-    border-color: rgba(95, 232, 196, 0.75);
-    box-shadow: 0 0 24px rgba(95, 200, 255, 0.24);
-    transform: translateY(-2px);
-    outline: none;
-  }
-
-  .gh-link svg
-  {
-    width: 16px;
-    height: 16px;
-  }
-
   @media (max-width: 640px)
   {
     .page
@@ -579,7 +546,7 @@
 
   @media (prefers-reduced-motion: reduce)
   {
-    .card, .enter-btn, .gh-link, .dot, .dot::after
+    .card, .enter-btn, .dot, .dot::after
     {
       transition: none;
     }
@@ -623,12 +590,6 @@
   <footer class="footer">
     <p>Created by a 48-36+72-(32*4)-year-old indie developer. Of course, I will grow up.</p>
     <p>This project was developed with the assistance of Artificial Intelligence (AI).</p>
-    <a class="gh-link" href="https://github.com/Ortosta-LieF" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.33-3.37-1.33-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.52 1.02 1.52 1.02.88 1.52 2.32 1.08 2.88.82.09-.64.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.8a9.5 9.5 0 0 1 2.5.34c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.59.69.48A10 10 0 0 0 12 2Z"></path>
-      </svg>
-      GitHub
-    </a>
   </footer>
 </div>
 
