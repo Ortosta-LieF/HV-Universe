@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#050c24">
+<meta name="description" content="HV 宇宙（HV Universe）作品总站">
+<title>HV 宇宙 · HV Universe</title>
+<style>
+  :root
+  {
+    --bg-deep: #050c24;
+    --bg-edge: #020615;
+    --text-main: #edf3ff;
+    --text-soft: #a9bce4;
+    --text-dim: #7b8db8;
+    --aurora-grad: linear-gradient(125deg, #5fc8ff 0%, #5fe8c4 48%, #a78bfa 100%);
+    --card-bg: rgba(11, 23, 54, 0.56);
+    --card-border: linear-gradient(135deg, rgba(95, 200, 255, 0.68), rgba(95, 232, 196, 0.55), rgba(167, 139, 250, 0.68));
+    --card-border-hover: linear-gradient(135deg, rgba(125, 214, 255, 0.95), rgba(110, 248, 210, 0.9), rgba(186, 162, 255, 0.95));
+    --radius: 22px;
+    --font: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+
+  *, *::before, *::after
+  {
+    box-sizing: border-box;
+  }
+
+  html, body
+  {
+    margin: 0;
+    min-height: 100%;
+  }
+
+  body
+  {
+    font-family: var(--font);
+    color: var(--text-main);
+    background: var(--bg-deep);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* 深蓝星空背景 + 星云径向渐变 + 淡黄色细星点 */
+  .space
+  {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(62% 52% at 50% 18%, rgba(32, 64, 132, 0.46) 0%, rgba(32, 64, 132, 0) 72%),
+      radial-gradient(46% 40% at 12% 78%, rgba(38, 132, 150, 0.2) 0%, rgba(38, 132, 150, 0) 70%),
+      radial-gradient(50% 44% at 90% 76%, rgba(104, 76, 188, 0.2) 0%, rgba(104, 76, 188, 0) 72%),
+      radial-gradient(circle at 50% 36%, #0c1b44 0%, var(--bg-deep) 56%, var(--bg-edge) 100%);
+  }
+
+  .stars-sm, .stars-md, .stars-lg
+  {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+  }
+
+  .stars-sm
+  {
+    width: 1px;
+    height: 1px;
+    box-shadow:
+      73.2vw 56.6vh rgba(255,240,185,0.72),55.8vw 69.2vh rgba(255,240,185,0.72),25.1vw 16.7vh rgba(255,240,185,0.72),77.6vw 45.8vh rgba(255,240,185,0.72),82.2vw 54.3vh rgba(255,240,185,0.72),22.8vw 78.5vh rgba(255,240,185,0.72),82.8vw 59.8vh rgba(255,240,185,0.72),35.3vw 99.4vh rgba(255,240,185,0.72),26.5vw 93.0vh rgba(255,240,185,0.72),99.6vw 65.3vh rgba(255,240,185,0.72),67.0vw 73.6vh rgba(255,240,185,0.72),91.9vw 42.9vh rgba(255,240,185,0.72),36.0vw 85.1vh rgba(255,240,185,0.72),3.1vw 10.7vh rgba(255,240,185,0.72),40.8vw 92.4vh rgba(255,240,185,0.72),10.8vw 28.4vh rgba(255,240,185,0.72),36.0vw 8.5vh rgba(255,240,185,0.72),96.2vw 5.3vh rgba(255,240,185,0.72),23.4vw 44.1vh rgba(255,240,185,0.72),88.7vw 47.1vh rgba(255,240,185,0.72),25.6vw 1.5vh rgba(255,240,185,0.72),24.9vw 58.8vh rgba(255,240,185,0.72),64.6vw 91.5vh rgba(255,240,185,0.72),29.6vw 95.3vh rgba(255,240,185,0.72),
+      13.4vw 92.3vh rgba(255,240,185,0.72),18.8vw 42.3vh rgba(255,240,185,0.72),97.5vw 67.1vh rgba(255,240,185,0.72),60.5vw 94.1vh rgba(255,240,185,0.72),32.9vw 84.4vh rgba(255,240,185,0.72),48.7vw 52.8vh rgba(255,240,185,0.72),31.5vw 62.1vh rgba(255,240,185,0.72),30.8vw 76.6vh rgba(255,240,185,0.72),78.1vw 79.6vh rgba(255,240,185,0.72),33.1vw 84.0vh rgba(255,240,185,0.72),61.7vw 48.8vh rgba(255,240,185,0.72),24.8vw 76.6vh rgba(255,240,185,0.72),25.0vw 87.9vh rgba(255,240,185,0.72),23.1vw 60.3vh rgba(255,240,185,0.72),21.3vw 75.3vh rgba(255,240,185,0.72),10.6vw 14.0vh rgba(255,240,185,0.72),90.3vw 83.0vh rgba(255,240,185,0.72),45.3vw 22.1vh rgba(255,240,185,0.72),1.3vw 51.8vh rgba(255,240,185,0.72),91.7vw 72.0vh rgba(255,240,185,0.72),90.5vw 63.5vh rgba(255,240,185,0.72),94.7vw 95.0vh rgba(255,240,185,0.72),8.5vw 75.8vh rgba(255,240,185,0.72),98.7vw 18.2vh rgba(255,240,185,0.72),
+      10.6vw 19.4vh rgba(255,240,185,0.72),47.1vw 98.7vh rgba(255,240,185,0.72),90.2vw 32.3vh rgba(255,240,185,0.72),26.6vw 47.9vh rgba(255,240,185,0.72),75.8vw 43.8vh rgba(255,240,185,0.72),73.7vw 57.0vh rgba(255,240,185,0.72),98.8vw 82.3vh rgba(255,240,185,0.72),31.5vw 35.4vh rgba(255,240,185,0.72),92.6vw 8.7vh rgba(255,240,185,0.72),7.4vw 13.2vh rgba(255,240,185,0.72),39.1vw 55.4vh rgba(255,240,185,0.72),78.9vw 5.0vh rgba(255,240,185,0.72),18.4vw 26.8vh rgba(255,240,185,0.72),84.1vw 87.8vh rgba(255,240,185,0.72),52.5vw 37.1vh rgba(255,240,185,0.72),33.5vw 57.7vh rgba(255,240,185,0.72),15.4vw 23.5vh rgba(255,240,185,0.72),29.8vw 42.5vh rgba(255,240,185,0.72),42.7vw 25.3vh rgba(255,240,185,0.72),39.0vw 58.3vh rgba(255,240,185,0.72),19.5vw 37.2vh rgba(255,240,185,0.72),69.0vw 13.4vh rgba(255,240,185,0.72),5.2vw 53.6vh rgba(255,240,185,0.72),77.3vw 6.8vh rgba(255,240,185,0.72),
+      74.1vw 46.7vh rgba(255,240,185,0.72),13.1vw 28.0vh rgba(255,240,185,0.72),72.3vw 40.1vh rgba(255,240,185,0.72),38.0vw 77.1vh rgba(255,240,185,0.72),2.6vw 89.0vh rgba(255,240,185,0.72),95.9vw 20.4vh rgba(255,240,185,0.72),2.9vw 61.8vh rgba(255,240,185,0.72),57.0vw 47.0vh rgba(255,240,185,0.72),49.4vw 24.8vh rgba(255,240,185,0.72),61.3vw 85.0vh rgba(255,240,185,0.72),71.3vw 13.9vh rgba(255,240,185,0.72),87.1vw 26.1vh rgba(255,240,185,0.72),56.5vw 79.5vh rgba(255,240,185,0.72),29.9vw 44.7vh rgba(255,240,185,0.72),14.6vw 1.6vh rgba(255,240,185,0.72),7.5vw 50.8vh rgba(255,240,185,0.72),30.3vw 42.4vh rgba(255,240,185,0.72),57.9vw 30.6vh rgba(255,240,185,0.72),44.2vw 22.3vh rgba(255,240,185,0.72),15.6vw 56.5vh rgba(255,240,185,0.72),60.1vw 74.7vh rgba(255,240,185,0.72),27.9vw 99.5vh rgba(255,240,185,0.72),66.4vw 69.9vh rgba(255,240,185,0.72);
+  }
+
+  .stars-md
+  {
+    width: 1.5px;
+    height: 1.5px;
+    box-shadow:
+      22.9vw 9.8vh rgba(255,248,214,0.95),40.5vw 64.5vh rgba(255,248,214,0.95),57.1vw 41.0vh rgba(255,248,214,0.95),13.6vw 39.8vh rgba(255,248,214,0.95),53.1vw 30.8vh rgba(255,248,214,0.95),28.2vw 80.6vh rgba(255,248,214,0.95),4.6vw 14.3vh rgba(255,248,214,0.95),63.8vw 83.5vh rgba(255,248,214,0.95),67.3vw 81.7vh rgba(255,248,214,0.95),94.7vw 43.6vh rgba(255,248,214,0.95),65.6vw 29.3vh rgba(255,248,214,0.95),86.3vw 76.0vh rgba(255,248,214,0.95),92.3vw 0.8vh rgba(255,248,214,0.95),67.8vw 42.8vh rgba(255,248,214,0.95),15.0vw 25.1vh rgba(255,248,214,0.95),12.6vw 88.0vh rgba(255,248,214,0.95),54.4vw 18.4vh rgba(255,248,214,0.95),71.0vw 15.8vh rgba(255,248,214,0.95),37.1vw 6.4vh rgba(255,248,214,0.95),78.2vw 27.1vh rgba(255,248,214,0.95),57.1vw 88.7vh rgba(255,248,214,0.95),25.6vw 73.2vh rgba(255,248,214,0.95),84.6vw 46.2vh rgba(255,248,214,0.95),80.0vw 32.4vh rgba(255,248,214,0.95),
+      36.0vw 93.6vh rgba(255,248,214,0.95),62.3vw 28.5vh rgba(255,248,214,0.95),29.8vw 97.9vh rgba(255,248,214,0.95),46.4vw 93.0vh rgba(255,248,214,0.95),77.2vw 88.6vh rgba(255,248,214,0.95),68.7vw 47.2vh rgba(255,248,214,0.95),70.3vw 8.2vh rgba(255,248,214,0.95),56.5vw 44.6vh rgba(255,248,214,0.95),2.8vw 22.3vh rgba(255,248,214,0.95),72.8vw 80.6vh rgba(255,248,214,0.95),21.3vw 48.1vh rgba(255,248,214,0.95),33.6vw 98.0vh rgba(255,248,214,0.95),3.2vw 46.0vh rgba(255,248,214,0.95),1.8vw 33.2vh rgba(255,248,214,0.95);
+  }
+
+  .stars-lg
+  {
+    width: 2px;
+    height: 2px;
+    background: rgba(255, 236, 160, 0.9);
+    box-shadow:
+      89.5vw 85.0vh rgba(255,236,160,0.9),21.0vw 14.3vh rgba(255,236,160,0.9),54.6vw 21.1vh rgba(255,236,160,0.9),65.1vw 29.7vh rgba(255,236,160,0.9),2.1vw 85.1vh rgba(255,236,160,0.9),48.9vw 99.2vh rgba(255,236,160,0.9),71.1vw 35.0vh rgba(255,236,160,0.9),96.3vw 54.5vh rgba(255,236,160,0.9),87.2vw 42.3vh rgba(255,236,160,0.9),2.6vw 86.5vh rgba(255,236,160,0.9),41.5vw 84.8vh rgba(255,236,160,0.9),98.4vw 39.5vh rgba(255,236,160,0.9);
+  }
+
+  .page
+  {
+    position: relative;
+    z-index: 1;
+    width: min(100% - 40px, 1140px);
+    margin: 0 auto;
+    padding: 30px 0 42px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  /* 左上角品牌区 */
+  .topbar
+  {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand
+  {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .planet
+  {
+    width: 38px;
+    height: 38px;
+    flex: none;
+    display: block;
+  }
+
+  .brand-name
+  {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--text-main);
+    line-height: 1.2;
+  }
+
+  .brand-sub
+  {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    color: var(--text-dim);
+    margin-top: 3px;
+  }
+
+  /* 相册叠卡：只显示左/中/右三张，纯水平重叠、无角度，卡片整体极光色 */
+  .album
+  {
+    width: 100%;
+    margin: 52px auto 0;
+  }
+
+  .deck
+  {
+    position: relative;
+    height: 368px;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+
+  .card
+  {
+    position: absolute;
+    top: 24px;
+    left: 50%;
+    width: 520px;
+    height: 316px;
+    display: flex;
+    flex-direction: column;
+    padding: 26px 30px 24px;
+    border-radius: var(--radius);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    background:
+      radial-gradient(95% 82% at 50% 40%, rgba(255, 255, 255, 0.94) 0%, rgba(238, 253, 255, 0.84) 28%, rgba(255, 255, 255, 0) 68%),
+      linear-gradient(135deg, #59c6ff 0%, #55efc3 46%, #aa88ff 100%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    backdrop-filter: blur(16px) saturate(150%);
+    color: #0b234a;
+    text-decoration: none;
+    box-shadow:
+      0 18px 44px rgba(3, 12, 36, 0.45),
+      0 0 42px rgba(95, 232, 196, 0.22),
+      0 0 68px rgba(167, 139, 250, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    transition: transform 0.32s cubic-bezier(0.22, 0.8, 0.28, 1), box-shadow 0.26s ease, opacity 0.26s ease, visibility 0.26s;
+    -webkit-tap-highlight-color: transparent;
+    overflow: hidden;
+    cursor: pointer;
+    user-select: none;
+    touch-action: pan-y;
+    will-change: transform;
+  }
+
+  /* 极光光晕内衬 */
+  .card::before
+  {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(110% 70% at 50% -8%, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0) 65%);
+    opacity: 0.7;
+    transition: opacity 0.26s ease;
+    pointer-events: none;
+  }
+
+  .card.is-side
+  {
+    box-shadow:
+      0 14px 32px rgba(3, 12, 36, 0.4),
+      0 0 30px rgba(95, 200, 255, 0.16),
+      inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  }
+
+  .card.is-active:hover,
+  .card.is-active:focus-visible
+  {
+    box-shadow:
+      0 22px 52px rgba(3, 12, 36, 0.5),
+      0 0 52px rgba(95, 232, 196, 0.4),
+      0 0 84px rgba(95, 200, 255, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    outline: none;
+  }
+
+  .card.is-active:focus-visible
+  {
+    outline: 2px solid rgba(220, 248, 255, 0.95);
+    outline-offset: 4px;
+  }
+
+  .card.is-active:hover::before,
+  .card.is-active:focus-visible::before
+  {
+    opacity: 1;
+  }
+
+  .card-badges
+  {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .version-tag
+  {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    color: #153c6e;
+    background: rgba(255, 255, 255, 0.66);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+  }
+
+  .card-top
+  {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+  }
+
+  .card-icon
+  {
+    width: 48px;
+    height: 48px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    color: #14588f;
+    background: rgba(255, 255, 255, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 4px 16px rgba(20, 88, 143, 0.14);
+  }
+
+  .card-icon svg
+  {
+    width: 24px;
+    height: 24px;
+  }
+
+  .badge
+  {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .badge::before
+  {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .badge-live
+  {
+    color: #0b7a5c;
+    background: rgba(255, 255, 255, 0.66);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+  }
+
+  .badge-beta
+  {
+    color: #1368ad;
+    background: rgba(255, 255, 255, 0.66);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+  }
+
+  .badge-archive
+  {
+    color: #5d3fc2;
+    background: rgba(255, 255, 255, 0.66);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+  }
+
+  .card-title
+  {
+    position: relative;
+    display: block;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    color: #0b234a;
+    line-height: 1.3;
+    word-break: break-word;
+  }
+
+  .card-en
+  {
+    position: relative;
+    display: block;
+    margin-top: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: #2b5a92;
+    word-break: break-word;
+  }
+
+  .card-desc
+  {
+    position: relative;
+    margin: 16px 0 20px;
+    font-size: 15px;
+    line-height: 1.65;
+    color: #173d6d;
+  }
+
+  .card-foot
+  {
+    position: relative;
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .enter-btn
+  {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 42px;
+    padding: 8px 20px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #eaf6ff;
+    text-decoration: none;
+    background: linear-gradient(135deg, #102a56, #1c447f);
+    box-shadow: 0 8px 22px rgba(12, 42, 88, 0.28);
+    transition: box-shadow 0.24s ease, opacity 0.2s ease;
+  }
+
+  .enter-btn svg
+  {
+    width: 15px;
+    height: 15px;
+  }
+
+  .enter-btn:hover,
+  .enter-btn:focus-visible
+  {
+    text-decoration: none;
+    box-shadow: 0 8px 26px rgba(95, 232, 196, 0.4);
+    outline: none;
+  }
+
+  .card.is-active:hover .enter-btn
+  {
+    box-shadow: 0 8px 26px rgba(95, 232, 196, 0.38);
+  }
+
+  .card-domain
+  {
+    font-size: 12px;
+    font-weight: 600;
+    color: #2d578c;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+  }
+
+  .card:not(.is-active) .enter-btn,
+  .card:not(.is-active) .card-foot
+  {
+    pointer-events: none;
+  }
+
+  .card:not(.is-active) .card-foot
+  {
+    visibility: hidden;
+  }
+
+  .album-dots
+  {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 26px;
+  }
+
+  .dot
+  {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    position: relative;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .dot::after
+  {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(140, 190, 255, 0.3);
+    transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  }
+
+  .dot.is-current::after
+  {
+    background: var(--aurora-grad);
+    transform: translate(-50%, -50%) scale(1.3);
+    box-shadow: 0 0 12px rgba(95, 232, 196, 0.55);
+  }
+
+  /* 底部 */
+  .footer
+  {
+    margin-top: auto;
+    padding-top: 46px;
+    text-align: center;
+    font-size: 11.5px;
+    line-height: 1.8;
+    color: var(--text-dim);
+  }
+
+  .footer p
+  {
+    margin: 0;
+  }
+
+  .gh-link
+  {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    min-height: 38px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-main);
+    text-decoration: none;
+    background: rgba(11, 23, 54, 0.6);
+    border: 1px solid rgba(95, 200, 255, 0.3);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  }
+
+  .gh-link:hover,
+  .gh-link:focus-visible
+  {
+    border-color: rgba(95, 232, 196, 0.75);
+    box-shadow: 0 0 24px rgba(95, 200, 255, 0.24);
+    transform: translateY(-2px);
+    outline: none;
+  }
+
+  .gh-link svg
+  {
+    width: 16px;
+    height: 16px;
+  }
+
+  @media (max-width: 640px)
+  {
+    .page
+    {
+      width: min(100% - 28px, 1140px);
+      padding: 22px 0 30px;
+    }
+
+    .album
+    {
+      margin-top: 34px;
+    }
+
+    .deck
+    {
+      height: 336px;
+    }
+
+    .card
+    {
+      top: 20px;
+      height: 298px;
+      padding: 20px 18px 18px;
+    }
+
+    .card-title
+    {
+      font-size: 22px;
+    }
+
+    .card-desc
+    {
+      font-size: 14px;
+    }
+
+    .card-domain
+    {
+      display: none;
+    }
+
+    .card-top
+    {
+      margin-bottom: 16px;
+    }
+
+    .enter-btn
+    {
+      min-height: 44px;
+      padding: 10px 20px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce)
+  {
+    .card, .enter-btn, .gh-link, .dot, .dot::after
+    {
+      transition: none;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="space" aria-hidden="true">
+  <div class="stars-sm"></div>
+  <div class="stars-md"></div>
+  <div class="stars-lg"></div>
+</div>
+
+<div class="page">
+  <header class="topbar">
+    <div class="brand">
+      <svg class="planet" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="planetBody" x1="8" y1="8" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#5fc8ff"></stop>
+            <stop offset="0.5" stop-color="#5fe8c4"></stop>
+            <stop offset="1" stop-color="#a78bfa"></stop>
+          </linearGradient>
+        </defs>
+        <circle cx="24" cy="24" r="12.5" fill="url(#planetBody)" fill-opacity="0.9"></circle>
+        <ellipse cx="24" cy="24" rx="21" ry="7" transform="rotate(-22 24 24)" stroke="#d6f4ff" stroke-opacity="0.85" stroke-width="2"></ellipse>
+        <circle cx="20" cy="20" r="3.2" fill="#ffffff" fill-opacity="0.42"></circle>
+      </svg>
+      <div>
+        <div class="brand-name">HV 宇宙</div>
+        <div class="brand-sub">HV Universe</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="album" aria-label="作品相册">
+    <div id="cardDeck" class="deck"></div>
+    <div id="albumDots" class="album-dots" aria-label="选择作品"></div>
+  </main>
+
+  <footer class="footer">
+    <p>Created by a 48-36+72-(32*4)-year-old indie developer. Of course, I will grow up.</p>
+    <p>This project was developed with the assistance of Artificial Intelligence (AI).</p>
+    <a class="gh-link" href="https://github.com/Ortosta-LieF" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.33-3.37-1.33-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.52 1.02 1.52 1.02.88 1.52 2.32 1.08 2.88.82.09-.64.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.8a9.5 9.5 0 0 1 2.5.34c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.59.69.48A10 10 0 0 0 12 2Z"></path>
+      </svg>
+      GitHub
+    </a>
+  </footer>
+</div>
+
+<script>
+/* 作品数据数组：新增项目时在末尾追加一项即可；version 留空则不显示版本号 */
+const PROJECTS = [
+  {
+    name: "ChalkLine",
+    enName: "Vector Canvas",
+    desc: "极简矢量几何画板",
+    status: "Live",
+    version: "v4.0.2",
+    url: "https://art.chalkline.ink",
+    icon: "vector"
+  },
+  {
+    name: "HVqube",
+    enName: "Protocol Parkour",
+    desc: "窗口协议解谜跑酷",
+    status: "Beta",
+    version: "v2",
+    url: "https://hvgame.chalkline.ink",
+    icon: "qube"
+  },
+  {
+    name: "AuroraBuddy",
+    enName: "Aurora Desktop Pet",
+    desc: "小霓极光桌宠",
+    status: "Live",
+    version: "v4.2",
+    url: "https://aurora.chalkline.ink",
+    icon: "aurora"
+  },
+  {
+    name: "hvqube-world",
+    enName: "The Open World",
+    desc: "空旷的世界",
+    status: "Beta",
+    version: "",
+    url: "https://hvqube.chalkline.ink",
+    icon: "world"
+  },
+  {
+    name: "GitHub",
+    enName: "Source & Projects",
+    desc: "源码与项目",
+    status: "Live",
+    version: "",
+    url: "https://github.com/Ortosta-LieF",
+    icon: "github"
+  }
+];
+
+const ICONS = {
+  vector: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="18" r="2"></circle><circle cx="18" cy="6" r="2"></circle><path d="M7.5 16.5 16.5 7.5"></path><path d="M3 3l4 4M21 21l-4-4"></path></svg>',
+  qube: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 9h18"></path><rect x="7" y="12" width="5" height="5" rx="1"></rect><path d="m16 13 2 1.5-2 1.5"></path></svg>',
+  aurora: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16c0-6 3.5-10 8-10s8 4 8 10c0 2-1.5 3-3.5 3h-9C5.5 19 4 18 4 16Z"></path><path d="M9 13h.01M15 13h.01"></path></svg>',
+  world: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="overflow:visible"><circle cx="12" cy="12" r="7.5"></circle><ellipse cx="12" cy="12" rx="11" ry="4" transform="rotate(-24 12 12)"></ellipse></svg>',
+  github: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.33-3.37-1.33-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.52 1.02 1.52 1.02.88 1.52 2.32 1.08 2.88.82.09-.64.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.8a9.5 9.5 0 0 1 2.5.34c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.59.69.48A10 10 0 0 0 12 2Z"></path></svg>'
+};
+
+const STATUS_CLASS = {
+  Live: "badge-live",
+  Beta: "badge-beta",
+  Archive: "badge-archive"
+};
+
+let activeIndex = 0;
+const cardEls = [];
+const dotEls = [];
+let suppressClickUntil = 0;
+
+/* 只显示左/中/右三张：左右各露出一条窄边，rotate 恒为 0，点击左边翻上一页、右边翻下一页 */
+function renderStack()
+{
+  const total = PROJECTS.length;
+  const deck = document.getElementById("cardDeck");
+  const deckWidth = deck.clientWidth || window.innerWidth;
+  const narrow = window.innerWidth <= 640;
+
+  const cardWidth = narrow
+    ? Math.round(deckWidth * 0.72)
+    : Math.min(520, Math.round(deckWidth * 0.62));
+  const peek = narrow
+    ? Math.max(20, Math.round((deckWidth - cardWidth) / 2 - 8))
+    : Math.min(72, Math.round((deckWidth - cardWidth) / 2 - 24));
+  const sideShift = 0.05 * cardWidth + peek;
+
+  PROJECTS.forEach(function (item, i)
+  {
+    const fwd = (i - activeIndex + total) % total;
+    let rel = null;
+    if (fwd === 0) rel = 0;
+    else if (fwd === 1) rel = 1;
+    else if (fwd === total - 1) rel = -1;
+
+    const card = cardEls[i];
+    const visible = rel !== null;
+    const isActive = rel === 0;
+
+    card.style.display = visible ? "flex" : "none";
+    card.style.width = cardWidth + "px";
+    card.style.zIndex = isActive ? "20" : "10";
+    card.style.transform = isActive
+      ? "translateX(-50%) scale(1)"
+      : "translateX(calc(-50% + " + (rel < 0 ? -sideShift : sideShift).toFixed(1) + "px)) scale(0.9)";
+    card.style.opacity = isActive ? "1" : "0.88";
+    card.style.visibility = visible ? "visible" : "hidden";
+    card.classList.toggle("is-active", isActive);
+    card.classList.toggle("is-side", !isActive);
+    card.tabIndex = isActive ? 0 : -1;
+    card.setAttribute("aria-current", isActive ? "true" : "false");
+    card.setAttribute("aria-label", item.name + (isActive ? "（点左侧上一页，右侧下一页）" : "（点击翻到这一页）"));
+    card.querySelector(".enter-btn").tabIndex = isActive ? 0 : -1;
+
+    dotEls[i].classList.toggle("is-current", isActive);
+    dotEls[i].setAttribute("aria-current", isActive ? "true" : "false");
+  });
+}
+
+function goTo(index)
+{
+  const total = PROJECTS.length;
+  activeIndex = ((index % total) + total) % total;
+  renderStack();
+}
+
+function goNext()
+{
+  goTo(activeIndex + 1);
+}
+
+function goPrev()
+{
+  goTo(activeIndex - 1);
+}
+
+function buildCards()
+{
+  const deck = document.getElementById("cardDeck");
+  const dotsWrap = document.getElementById("albumDots");
+
+  PROJECTS.forEach(function (item, i)
+  {
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const top = document.createElement("div");
+    top.className = "card-top";
+
+    const icon = document.createElement("span");
+    icon.className = "card-icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.innerHTML = ICONS[item.icon] || ICONS.vector;
+
+    const badges = document.createElement("div");
+    badges.className = "card-badges";
+
+    if (item.version)
+    {
+      const ver = document.createElement("span");
+      ver.className = "version-tag";
+      ver.textContent = item.version;
+      badges.appendChild(ver);
+    }
+
+    const badge = document.createElement("span");
+    badge.className = "badge " + (STATUS_CLASS[item.status] || "badge-beta");
+    badge.textContent = item.status;
+    badges.appendChild(badge);
+
+    top.appendChild(icon);
+    top.appendChild(badges);
+
+    const title = document.createElement("h2");
+    title.className = "card-title";
+    title.style.margin = "0";
+    title.textContent = item.name;
+
+    const en = document.createElement("span");
+    en.className = "card-en";
+    en.textContent = item.enName;
+
+    const desc = document.createElement("p");
+    desc.className = "card-desc";
+    desc.textContent = item.desc;
+
+    const foot = document.createElement("div");
+    foot.className = "card-foot";
+
+    const enter = document.createElement("a");
+    enter.className = "enter-btn";
+    enter.href = item.url;
+    enter.target = "_blank";
+    enter.rel = "noopener";
+    enter.innerHTML = '<span>进入</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M8 7h9v9"></path></svg>';
+    enter.addEventListener("click", function (e)
+    {
+      e.stopPropagation();
+    });
+
+    const domain = document.createElement("span");
+    domain.className = "card-domain";
+    domain.textContent = item.url.replace(/^https?:\/\//, "");
+
+    foot.appendChild(enter);
+    foot.appendChild(domain);
+
+    card.appendChild(top);
+    card.appendChild(title);
+    card.appendChild(en);
+    card.appendChild(desc);
+    card.appendChild(foot);
+
+    card.addEventListener("click", function (e)
+    {
+      if (Date.now() < suppressClickUntil) return;
+      const total = PROJECTS.length;
+      const fwd = (i - activeIndex + total) % total;
+      if (fwd === total - 1)
+      {
+        goPrev();
+        return;
+      }
+      if (fwd === 1)
+      {
+        goNext();
+        return;
+      }
+      /* 中间卡：点左半边翻左边一页，点右半边翻右边一页 */
+      const rect = card.getBoundingClientRect();
+      if (e.clientX - rect.left < rect.width / 2) goPrev();
+      else goNext();
+    });
+
+    card.addEventListener("keydown", function (e)
+    {
+      if (e.target !== card) return;
+      if (e.key === "Enter" || e.key === " ")
+      {
+        e.preventDefault();
+        goNext();
+      }
+    });
+
+    deck.appendChild(card);
+    cardEls.push(card);
+
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.className = "dot";
+    dot.setAttribute("aria-label", "翻到 " + item.name);
+    dot.addEventListener("click", function () { goTo(i); });
+    dotsWrap.appendChild(dot);
+    dotEls.push(dot);
+  });
+
+  document.addEventListener("keydown", function (e)
+  {
+    if (e.key === "ArrowRight") goNext();
+    else if (e.key === "ArrowLeft") goPrev();
+  });
+
+  window.addEventListener("resize", renderStack);
+
+  let touchX = 0;
+  let touchY = 0;
+  deck.addEventListener("touchstart", function (e)
+  {
+    if (!e.touches.length) return;
+    touchX = e.touches[0].clientX;
+    touchY = e.touches[0].clientY;
+  }, { passive: true });
+  deck.addEventListener("touchend", function (e)
+  {
+    if (!e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    const dy = e.changedTouches[0].clientY - touchY;
+    if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy))
+    {
+      suppressClickUntil = Date.now() + 350;
+      if (dx < 0) goNext();
+      else goPrev();
+    }
+  }, { passive: true });
+
+  renderStack();
+}
+
+buildCards();
+</script>
+</body>
+</html>
